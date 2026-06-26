@@ -1,0 +1,180 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Light Mode Colors */
+:root {
+    --bg-color: #f4f6fb;
+    --text-color: #222;
+    --box-color: #ffffff;
+    --button-color: #4CAF50;
+    --button-hover: #43a047;
+    --result-color: #e8f5e9;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #f5f5f5;
+    --box-color: #1e1e1e;
+    --button-color: #00c853;
+    --button-hover: #00b248;
+    --result-color: #263238;
+}
+
+/* Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    text-align: center;
+    transition: 0.4s;
+}
+
+/* Title */
+h1 {
+    margin-top: 20px;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* Box Layout */
+.box {
+    background: var(--box-color);
+
+    width: 90%;
+    max-width: 650px;
+
+    margin: 20px auto;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+
+    transition: 0.3s;
+}
+
+/* Hover Effect */
+.box:hover {
+    transform: translateY(-5px);
+}
+
+/* Section Title */
+h2 {
+    margin-bottom: 15px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+
+    font-size: 16px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: var(--button-color);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    margin: 5px; /* ✅ spacing fix */
+}
+
+/* Hover */
+button:hover {
+    background: var(--button-hover);
+    transform: scale(1.05);
+}
+
+/* File Input */
+input[type="file"] {
+    padding: 8px;
+    font-size: 15px;
+}
+
+/* Result Box */
+.result {
+    background: var(--result-color);
+
+    width: 90%;
+    max-width: 650px;
+
+    margin: 25px auto;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* Result Text Highlight */
+#cameraPrediction {
+    color: #ff5722;
+    font-weight: bold;
+}
+
+/* Images */
+img {
+    margin-top: 15px;
+
+    max-width: 100%;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+/* Video */
+video {
+    margin-top: 10px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+/* Dark Mode Button */
+.toggle-btn {
+    position: fixed;
+
+    top: 15px;
+    right: 15px;
+
+    padding: 10px 15px;
+
+    font-size: 14px;
+
+    border-radius: 8px;
+
+    background: #333;
+
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .box {
+        padding: 18px;
+    }
+
+}

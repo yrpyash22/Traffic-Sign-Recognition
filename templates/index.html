@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🚦 Traffic Sign Recognition</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- 🌙 Dark Mode Button -->
+    <button class="toggle-btn" onclick="toggleMode()">
+        🌙 Mode
+    </button>
+
+    <!-- Title -->
+    <h1>🚦 Traffic Sign Recognition System</h1>
+
+    <!-- ================= CAMERA SECTION ================= -->
+
+<div class="box">
+
+    <h2>📷 Live Camera Detection</h2>
+
+    <button onclick="startLiveVideo()">
+        ▶ Start Camera
+    </button>
+
+    <button onclick="stopLiveVideo()">
+        ⏹ Stop Camera
+    </button>
+
+    <br><br>
+
+    <img id="liveFeed" src="" style="display:none; width:100%; max-width:450px; border-radius:12px;">
+
+</div>
+
+    <!-- ✅ Camera Prediction Result (IMPORTANT ADDITION) -->
+
+    <div id="cameraResult" class="result" style="display:none;">
+
+        🧠 Camera Prediction:
+        <span id="cameraPrediction"></span>
+
+    </div>
+
+    <!-- ================= UPLOAD SECTION ================= -->
+
+    <div class="box">
+
+        <h2>📤 Upload Image</h2>
+
+        <form action="/upload" method="post" enctype="multipart/form-data">
+
+            <input placeholder="Uplode Image" type="file" name="file" accept="image/*" onchange="previewImage(event)" required>
+
+            <br><br>
+
+            <button type="submit">
+                Upload Image
+            </button>
+
+        </form>
+
+        <!-- Preview Image -->
+        <img id="preview" src="#" alt="Preview Image" style="display:none;
+                    margin-top:15px;
+                    max-width:300px;
+                    border-radius:10px;">
+
+    </div>
+
+    <!-- ================= UPLOAD RESULT ================= -->
+
+    {% if prediction %}
+
+    <div class="result">
+
+        🧠 Upload Prediction:
+        <strong>{{ prediction }}</strong>
+
+        {% if filename %}
+
+        <br><br>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
